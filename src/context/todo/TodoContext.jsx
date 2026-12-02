@@ -42,7 +42,7 @@ export const TodoProvider = ({ children }) => {
 
 export const useTodoStore = () => {
     const v = useContext(todoContext)
-    if (!v) throw new Error('')
+    if (!v) throw new Error('useTodoStore must be used within TodoProvider')
 
     return v
 }
