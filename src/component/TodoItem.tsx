@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import './TodoItem.css'
+import type { Todo } from '../type'
 import { useTodoStore } from '../context/todo/TodoContext'
 
-const TodoItem = ({ id, isDone, content }) => {
+type TodoItemProps = Todo
+
+const TodoItem = ({ id, isDone, content }: TodoItemProps) => {
   const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
@@ -25,6 +28,12 @@ const TodoItem = ({ id, isDone, content }) => {
     deleteTodo(id)
   }
 
+  const onKeyUpEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      onClickUpdate()
+    }
+  }
+
   return (
     <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
       <div className="card-top">
@@ -38,6 +47,7 @@ const TodoItem = ({ id, isDone, content }) => {
         <input
           type="text"
           className='content'
+          onKeyUp={onKeyUpEnter}
           onChange={(e) => setEditContent(e.target.value)}
           value={editContent}
         />
